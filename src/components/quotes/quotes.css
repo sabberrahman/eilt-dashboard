@@ -1,0 +1,21 @@
+/* Motion used by the Quotes and Contracts pages that the shared stylesheets don't define yet. */
+@keyframes nw-sign {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes nw-stamp {
+  0% { opacity: 0; transform: rotate(8deg) scale(1.8); }
+}
+@keyframes nw-grow {
+  0% { transform: scaleX(0); }
+}
+@keyframes nw-sink {
+  to { opacity: 0; transform: translateY(8px); }
+}
+@keyframes mv-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes mv-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+.qc-mv-forward { animation: mv-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+.qc-mv-back { animation: mv-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }

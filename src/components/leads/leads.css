@@ -1,0 +1,9 @@
+/* View-panel slide used by the Manage View drawer. Not in the shared styles yet (see report). */
+@keyframes leads-mv-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes leads-mv-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+.leads-mv-forward { animation: leads-mv-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+.leads-mv-back { animation: leads-mv-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }

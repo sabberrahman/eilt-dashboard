@@ -1,0 +1,481 @@
+/* Design-system component CSS (owned by the design-system pass).
+   Plain (unlayered) rules on purpose: like the reference, these sit above the
+   Tailwind utility layer, so a table cell's padding or a tab's colour wins. */
+
+/* ── Company logos: soft mesh tiles (our own gradients) ────────── */
+/* Six elliptical blobs over a 135° base, fitted to the reference tiles sampled on a 20×20 grid.
+   Each blob fades as (1 - r)², so edges stay soft. These override the first-pass mesh-g1…g3 in
+   globals.css (those sit in @layer components; these are unlayered). */
+
+.mesh-g1 {
+  background:
+    radial-gradient(67% 77% at -7% 14%, #000ceb, #000ceb8f 25%, #000ceb40 50%, #000ceb10 75%, transparent),
+    radial-gradient(66% 74% at 94% 6%, #ebffda, #ebffda8f 25%, #ebffda40 50%, #ebffda10 75%, transparent),
+    radial-gradient(159% 67% at 39% 33%, #ff00ed, #ff00ed8f 25%, #ff00ed40 50%, #ff00ed10 75%, transparent),
+    radial-gradient(65% 44% at 90% 89%, #58a3e7, #58a3e78f 25%, #58a3e740 50%, #58a3e710 75%, transparent),
+    radial-gradient(71% 67% at 62% 90%, #d7ffd8, #d7ffd88f 25%, #d7ffd840 50%, #d7ffd810 75%, transparent),
+    radial-gradient(220% 131% at 32% 86%, #ff61ea, #ff61ea8f 25%, #ff61ea40 50%, #ff61ea10 75%, transparent),
+    linear-gradient(135deg, #abffe4, #ff57df);
+}
+.mesh-g2 {
+  background:
+    radial-gradient(41% 81% at 1% 86%, #b283d7, #b283d78f 25%, #b283d740 50%, #b283d710 75%, transparent),
+    radial-gradient(63% 81% at 98% 34%, #ee80c3, #ee80c38f 25%, #ee80c340 50%, #ee80c310 75%, transparent),
+    radial-gradient(220% 80% at 17% 7%, #f4e0f6, #f4e0f68f 25%, #f4e0f640 50%, #f4e0f610 75%, transparent),
+    radial-gradient(109% 97% at 46% 2%, #ffedff, #ffedff8f 25%, #ffedff40 50%, #ffedff10 75%, transparent),
+    radial-gradient(63% 128% at 85% 96%, #f7ddfb, #f7ddfb8f 25%, #f7ddfb40 50%, #f7ddfb10 75%, transparent),
+    radial-gradient(72% 168% at 10% 73%, #fd7acc, #fd7acc8f 25%, #fd7acc40 50%, #fd7acc10 75%, transparent),
+    linear-gradient(135deg, #e483c2, #f9cbe5);
+}
+.mesh-g3 {
+  background:
+    radial-gradient(37% 46% at 5% 43%, #2829f0, #2829f08f 25%, #2829f040 50%, #2829f010 75%, transparent),
+    radial-gradient(220% 24% at 51% 65%, #ffcb5b, #ffcb5b8f 25%, #ffcb5b40 50%, #ffcb5b10 75%, transparent),
+    radial-gradient(199% 30% at 66% 51%, #ff15ff, #ff15ff8f 25%, #ff15ff40 50%, #ff15ff10 75%, transparent),
+    radial-gradient(220% 64% at 79% 7%, #00d9fd, #00d9fd8f 25%, #00d9fd40 50%, #00d9fd10 75%, transparent),
+    radial-gradient(220% 63% at 23% 9%, #002cff, #002cff8f 25%, #002cff40 50%, #002cff10 75%, transparent),
+    radial-gradient(220% 51% at 74% 22%, #0000ff, #0000ff8f 25%, #0000ff40 50%, #0000ff10 75%, transparent),
+    linear-gradient(135deg, #ffcff9, #e7f1ff);
+}
+.mesh-g4 {
+  background:
+    radial-gradient(82% 47% at -9% 57%, #9986ff, #9986ff8f 25%, #9986ff40 50%, #9986ff10 75%, transparent),
+    radial-gradient(51% 36% at 69% 8%, #ec84f5, #ec84f58f 25%, #ec84f540 50%, #ec84f510 75%, transparent),
+    radial-gradient(64% 25% at 110% 88%, #f8ff81, #f8ff818f 25%, #f8ff8140 50%, #f8ff8110 75%, transparent),
+    radial-gradient(55% 53% at 82% 0%, #ff73e4, #ff73e48f 25%, #ff73e440 50%, #ff73e410 75%, transparent),
+    radial-gradient(74% 182% at -19% 52%, #e77bf0, #e77bf08f 25%, #e77bf040 50%, #e77bf010 75%, transparent),
+    radial-gradient(133% 58% at 41% 94%, #ffb4be, #ffb4be8f 25%, #ffb4be40 50%, #ffb4be10 75%, transparent),
+    linear-gradient(135deg, #b1f4ef, #e6ff8d);
+}
+.mesh-g5 {
+  background:
+    radial-gradient(131% 24% at 110% 75%, #a2bfcf, #a2bfcf8f 25%, #a2bfcf40 50%, #a2bfcf10 75%, transparent),
+    radial-gradient(98% 37% at 79% 92%, #baecda, #baecda8f 25%, #baecda40 50%, #baecda10 75%, transparent),
+    radial-gradient(88% 44% at 42% 5%, #ffbbb5, #ffbbb58f 25%, #ffbbb540 50%, #ffbbb510 75%, transparent),
+    radial-gradient(95% 51% at 77% 23%, #f7fff1, #f7fff18f 25%, #f7fff140 50%, #f7fff110 75%, transparent),
+    radial-gradient(79% 72% at -8% 5%, #d3b7e2, #d3b7e28f 25%, #d3b7e240 50%, #d3b7e210 75%, transparent),
+    radial-gradient(74% 68% at 90% 47%, #ffa7aa, #ffa7aa8f 25%, #ffa7aa40 50%, #ffa7aa10 75%, transparent),
+    linear-gradient(135deg, #ffefca, #ffd5ee);
+}
+.mesh-g6 {
+  background:
+    radial-gradient(85% 39% at 96% 29%, #ff2823, #ff28238f 25%, #ff282340 50%, #ff282310 75%, transparent),
+    radial-gradient(116% 34% at 61% 3%, #42ffcf, #42ffcf8f 25%, #42ffcf40 50%, #42ffcf10 75%, transparent),
+    radial-gradient(87% 58% at 17% -9%, #a1ff96, #a1ff968f 25%, #a1ff9640 50%, #a1ff9610 75%, transparent),
+    radial-gradient(81% 102% at -1% -12%, #00f7ff, #00f7ff8f 25%, #00f7ff40 50%, #00f7ff10 75%, transparent),
+    radial-gradient(121% 56% at -4% 45%, #fa39ff, #fa39ff8f 25%, #fa39ff40 50%, #fa39ff10 75%, transparent),
+    radial-gradient(195% 66% at 58% 64%, #ffe752, #ffe7528f 25%, #ffe75240 50%, #ffe75210 75%, transparent),
+    linear-gradient(135deg, #7200fb, #b7ffe7);
+}
+
+/* ── Data table ────────────────────────────────────────────────── */
+
+.crm-table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.crm-table th,
+.crm-table td {
+  height: 40px;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background-color: var(--ac-app-bg);
+  border-right: 0.5px solid var(--ac-border);
+  border-bottom: 0.5px solid var(--ac-border);
+}
+.crm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  font-weight: 400;
+}
+.crm-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  height: 44px;
+  border-top: 0.5px solid var(--ac-border);
+  border-bottom: 0;
+}
+.crm-table .stick {
+  position: sticky;
+  z-index: 1;
+}
+.crm-table thead .stick,
+.crm-table tfoot .stick {
+  z-index: 3;
+}
+.crm-table .stick-edge {
+  transition: box-shadow 0.2s;
+}
+.crm-scroll[data-scrolled="true"] .stick-edge {
+  box-shadow: 8px 0 12px -8px #00000024;
+}
+.crm-table tbody tr {
+  cursor: pointer;
+}
+.crm-table tbody tr:hover td {
+  background-color: var(--ac-panel-bg);
+}
+.crm-table tbody tr[data-selected="true"] td {
+  background-color: var(--ac-sidebar-active);
+}
+.crm-table thead th[data-movable="true"] {
+  cursor: grab;
+}
+.crm-table thead th[data-movable="true"]:hover {
+  background-color: var(--ac-panel-bg);
+}
+.crm-table tbody td {
+  transition: height var(--motion-panel) var(--ease-smooth), background-color 0.12s ease;
+}
+.crm-table[data-row-height="compact"] tbody td {
+  height: 32px;
+}
+.crm-table[data-row-height="comfortable"] tbody td {
+  height: 52px;
+}
+.crm-table tbody tr[data-group-row] td {
+  height: 36px;
+  padding: 0;
+  overflow: clip;
+  background-color: var(--ac-panel-bg);
+}
+html[data-density="compact"] .crm-table th,
+html[data-density="compact"] .crm-table td {
+  height: 32px;
+}
+html[data-density="compact"] .crm-table tfoot td {
+  height: 36px;
+}
+.crm-table .col-src {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+.crm-table .col-landed {
+  animation: col-landed 0.9s ease-out;
+}
+@keyframes col-landed {
+  0% { background-color: var(--ac-sidebar-active); }
+  to { background-color: var(--ac-app-bg); }
+}
+
+.col-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 7px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.col-resizer::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ac-text-primary);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.col-resizer:hover::after,
+.col-resizer:focus-visible::after {
+  opacity: 0.35;
+}
+.col-resizer[data-active="true"]::after {
+  top: 0;
+  bottom: 0;
+  opacity: 0.5;
+}
+
+/* Dragging a header to move it: a tilted copy follows the pointer and a 2px line marks the drop. */
+.col-drag-ghost {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  pointer-events: none;
+  border: 0.5px solid var(--ac-border);
+  border-radius: 8px;
+  background: var(--ac-app-bg);
+  opacity: 0.96;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 10px 28px -6px #00000038;
+}
+.col-drop-indicator {
+  position: fixed;
+  z-index: 199;
+  width: 2px;
+  border-radius: 1px;
+  pointer-events: none;
+  background: var(--ac-text-primary);
+  transition: left 80ms;
+}
+body.is-col-resizing,
+body.is-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+body.is-col-dragging,
+body.is-col-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+/* ── Field menu button: shows on row hover, focus or while its menu is open ── */
+
+.field-menu-btn {
+  opacity: 0;
+}
+.group:hover .field-menu-btn,
+.field-menu-btn:focus-visible,
+.field-menu-btn[data-state="open"] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .field-menu-btn {
+    opacity: 1;
+  }
+}
+
+/* ── Panel slides (drawer sub-views going forward and back) ────── */
+
+.mv-forward {
+  animation: mv-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both;
+}
+.mv-back {
+  animation: mv-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both;
+}
+@keyframes mv-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes mv-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+
+/* ── Wizard flourishes: a signature drawing itself, a stamp landing, a row sinking away ──
+   (nw-grow, nw-blink, nw-dash, nw-pulse and nw-float live in theme.css) */
+
+@keyframes nw-sign {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes nw-stamp {
+  0% { opacity: 0; transform: rotate(8deg) scale(1.8); }
+}
+@keyframes nw-sink {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ── AI output "developing" in, with a light sweep (summaries, drafts) ── */
+
+@keyframes ai-develop {
+  0% { opacity: 0; filter: blur(18px) saturate(1.4); transform: scale(1.03); }
+}
+@keyframes ai-shine {
+  0% { opacity: 0.8; transform: translate(-100%); }
+  to { opacity: 0; transform: translate(100%); }
+}
+
+/* ── Checkbox and focus ring ───────────────────────────────────── */
+
+.crm-check {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border: 0.5px solid var(--ac-border);
+  border-radius: 4px;
+  background: var(--ac-app-bg);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.crm-check:checked,
+.crm-check:indeterminate {
+  background: var(--ac-text-primary);
+  border-color: var(--ac-text-primary);
+}
+.crm-check:checked::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-bottom: 1.5px solid var(--ac-app-bg);
+  border-left: 1.5px solid var(--ac-app-bg);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.crm-check:indeterminate::after {
+  content: "";
+  width: 8px;
+  height: 1.5px;
+  background: var(--ac-app-bg);
+}
+.crm-check:focus-visible,
+.crm-focus:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* ── Underlined detail tabs ────────────────────────────────────── */
+
+.detail-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--ac-text-muted);
+  transition: color 0.2s;
+}
+.detail-tab span:not([data-count]) {
+  font-size: 13px;
+  line-height: 20px;
+}
+.detail-tab:hover {
+  color: var(--ac-text-secondary);
+}
+.detail-tab[aria-selected="true"] {
+  color: var(--ac-text-primary);
+}
+.detail-tab[aria-selected="true"] span:not([data-count]) {
+  font-weight: 440;
+}
+.detail-tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--ac-text-primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+}
+.detail-tab[aria-selected="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ── Dashboard grid ────────────────────────────────────────────── */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 64px;
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+.dash-cell {
+  min-width: 0;
+  grid-column: span var(--w2);
+  grid-row: span var(--h);
+}
+@media (min-width: 48rem) {
+  .dash-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dash-cell { grid-column: span var(--w6); }
+}
+@media (min-width: 80rem) {
+  .dash-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dash-cell { grid-column: span var(--w); }
+}
+.dash-grid-panel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dash-grid-panel > .dash-cell {
+  grid-column: span var(--w2);
+}
+@container (min-width: 34rem) {
+  .dash-grid-panel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dash-grid-panel > .dash-cell { grid-column: span var(--w); }
+}
+
+/* ── Chart entrances ───────────────────────────────────────────── */
+
+.chart-draw {
+  stroke-dasharray: 1;
+  animation: chart-draw 0.7s var(--ease-smooth) both;
+}
+.chart-fade {
+  animation: fade-in 0.5s var(--ease-smooth) 0.15s both;
+}
+.chart-fade-late {
+  animation: fade-in var(--motion-enter) var(--ease-smooth) 0.6s both;
+}
+.chart-spin-in {
+  animation: chart-spin-in 0.6s var(--ease-smooth) both;
+}
+@keyframes chart-draw {
+  0% { stroke-dashoffset: 1px; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes chart-spin-in {
+  0% { opacity: 0; transform: rotate(-30deg) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Highlights ────────────────────────────────────────────────── */
+
+.card-flash {
+  animation: card-flash 1.6s var(--ease-smooth, ease) both;
+}
+.setting-flash {
+  animation: setting-flash 1.8s var(--ease-smooth, ease) both;
+}
+@keyframes card-flash {
+  0%, 40% { box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-blue-500) 55%, transparent); }
+  to { box-shadow: 0 0 0 2px #0000; }
+}
+@keyframes setting-flash {
+  0%, 35% { background-color: color-mix(in oklab, var(--color-blue-500) 12%, transparent); }
+  to { background-color: #0000; }
+}
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  animation: map-ping 1.6s var(--ease-smooth) infinite;
+}
+@keyframes map-ping {
+  0% { opacity: 0.45; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+/* ── Keyframes used by list entrances ──────────────────────────── */
+
+@keyframes nw-rise {
+  0% { opacity: 0; transform: translateY(10px); }
+}
+@keyframes nw-word {
+  0% { opacity: 0; filter: blur(3px); transform: translateY(3px); }
+}
+
+/* ── Phones ────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .col-resizer { display: none; }
+  .crm-table[data-compact-mobile] .stick-edge { left: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-draw,
+  .chart-fade,
+  .chart-fade-late,
+  .chart-spin-in,
+  .map-ping {
+    animation: none;
+  }
+}
+
+/* Workflow canvas: dashed edge flow and the shimmer sweep */
+@keyframes wf-flow { to { stroke-dashoffset: -16px; } }
+@keyframes wf-sweep { to { transform: translate(300%); } }

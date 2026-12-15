@@ -1,0 +1,16 @@
+/* Motion used by the Invoices, Balances and Transactions pages that the shared stylesheets
+   don't define yet (nw-rise, nw-word, nw-float and nw-pop already exist). Names are prefixed. */
+@keyframes fin-stamp {
+  0% { opacity: 0; transform: rotate(8deg) scale(1.8); }
+}
+@keyframes fin-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes fin-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+@keyframes fin-check {
+  0% { opacity: 0; transform: scale(0.6); }
+}
+.fin-forward { animation: fin-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+.fin-back { animation: fin-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }

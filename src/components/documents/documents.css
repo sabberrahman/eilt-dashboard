@@ -1,0 +1,22 @@
+/* Motion for the Documents and Workflows pages that the shared stylesheets don't define yet.
+   Values looked up in the reference stylesheet and written out fresh. */
+
+/* Manage View sub-pages slide in from the right. */
+@keyframes dw-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+.dw-mv-forward { animation: dw-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+
+/* Workflow canvas: dashed edges flow while a test run passes, and a light sweeps a running block. */
+@keyframes wf-flow {
+  to { stroke-dashoffset: -16px; }
+}
+@keyframes wf-sweep {
+  to { transform: translate(300%); }
+}
+
+/* The reference gives every table cell tabular figures (a base rule the shared sheets lack). */
+[data-dw] td,
+[data-dw] th,
+[data-dw] [role="cell"],
+[data-dw] [role="columnheader"] { font-variant-numeric: tabular-nums; }

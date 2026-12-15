@@ -1,0 +1,57 @@
+/* App Library motion: the connect wizard's dashed links, travelling dots and floating cards,
+   and the Manage View page slide. Values looked up from the reference. */
+
+@keyframes ap-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes ap-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+.ap-forward { animation: ap-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+.ap-back { animation: ap-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+
+@keyframes ap-dash {
+  to { stroke-dashoffset: -20px; }
+}
+@keyframes ap-blink {
+  0%, to { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes ap-travel {
+  0% { opacity: 0; left: 0%; }
+  15%, 85% { opacity: 1; }
+  to { opacity: 0; left: 100%; }
+}
+@keyframes ap-float {
+  0%, to { translate: 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes ap-rise {
+  0% { opacity: 0; transform: translateY(10px); }
+}
+@keyframes ap-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes ap-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ap-dash { animation: ap-dash 1.4s linear infinite; }
+.ap-dash-fast { animation: ap-dash 0.5s linear infinite; }
+.ap-dash-cap { animation: ap-dash 1.2s linear infinite; }
+.ap-blink { animation: ap-blink 1s ease-in-out infinite; }
+.ap-travel { animation: ap-travel 0.9s linear infinite; }
+.ap-rise { animation: ap-rise 0.4s var(--ease-smooth, ease) both; }
+.ap-rise-slow { animation: ap-rise 0.52s var(--ease-smooth, ease) both; }
+.ap-pop { animation: ap-pop 0.5s var(--ease-smooth, ease) both; }
+.ap-pop-sm { animation: ap-pop 0.3s var(--ease-smooth, ease) both; }
+.ap-spin { animation: ap-spin 50s linear infinite; }
+.ap-float-card {
+  animation:
+    ap-pop 0.5s var(--ease-smooth, ease) both,
+    ap-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-dash, .ap-dash-fast, .ap-dash-cap, .ap-blink, .ap-travel, .ap-spin, .ap-float-card { animation: none; }
+}

@@ -1,0 +1,19 @@
+/* Notes-only motion: a generated summary card "developing" in, with a light sweep over it. */
+@keyframes nt-develop {
+  0% {
+    opacity: 0;
+    filter: blur(14px) saturate(0.4);
+    transform: scale(1.02);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes nt-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

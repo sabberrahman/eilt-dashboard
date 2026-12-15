@@ -1,0 +1,10 @@
+/* Motion the Tasks and Notes pages need that the shared stylesheets don't define yet
+   (reference names: .mv-forward / .mv-back on the Manage View sub-pages). */
+@keyframes tk-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes tk-from-left {
+  0% { opacity: 0; transform: translate(-16px); }
+}
+.tk-mv-forward { animation: tk-from-right var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }
+.tk-mv-back { animation: tk-from-left var(--motion-base, 0.2s) var(--ease-smooth, ease) both; }

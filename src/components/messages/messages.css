@@ -1,0 +1,9 @@
+/* Keyframes used only by /messages (thread side panel, typing caret in the new-conversation preview).
+   Values measured on the reference; globals.css does not have them yet. */
+@keyframes mv-from-right {
+  0% { opacity: 0; transform: translate(16px); }
+}
+@keyframes nw-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
